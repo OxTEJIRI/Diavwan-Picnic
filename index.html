@@ -215,7 +215,7 @@
     </section>
 
     <section id="games">
-      <div class="title"><h2>🎯 The Games</h2><p>Tap "I'm in" to join</p></div>
+      <div class="title"><h2>🎯 The Games</h2><p>Inspired by TikTok picnic and family-reunion games. Tap "I'm in" to join</p></div>
       <div class="grid" id="grid"></div>
     </section>
 
@@ -287,25 +287,27 @@ const DAYS = [
   ]},
   {head:"Day 2 · Sat 26 Dec · Picnic Day", c:"var(--yellow)", events:[
     {t:"10:00", em:"👋", n:"Gather & Welcome", d:"Everyone comes together, gets settled and meets their teams.", tags:["all"], c:"var(--blue)"},
-    {t:"11:00", em:"🏃", n:"Sack Race & Egg-and-Spoon", d:"Classic races for the little ones. Ribbons for everyone.", tags:["kids"], c:"var(--yellow)"},
+    {t:"11:00", em:"🏃", n:"Relay Races", d:"Sack Race Relay, Spoon & Ball Race and the Grass Ski Race. Teams score points for every win.", tags:["kids","teams"], c:"var(--yellow)"},
     {t:"12:30", em:"🍗", n:"Lunch Spread", d:"Food, drinks and a long table to share.", tags:["food","all"], c:"var(--red)"},
     {t:"1:30", em:"🪢", n:"Tug of War Tournament", d:"Teams of eight. Knockout rounds, one champion rope.", tags:["teams","adults"], c:"var(--green)"},
-    {t:"2:15", em:"🔍", n:"Scavenger Hunt", d:"Clues hidden around town. First team back with everything wins.", tags:["teams","kids"], c:"var(--pink)"},
-    {t:"3:15", em:"🎈", n:"Water Balloon Toss", d:"Partners, balloons, and one step back every round. Bring a towel.", tags:["adults","kids"], c:"var(--blue)"},
-    {t:"4:00", em:"🧠", n:"Family Trivia", d:"Ten rounds of questions from easy to evil. Team names encouraged.", tags:["teams","adults"], c:"var(--purple)"},
+    {t:"2:15", em:"🔍", n:"Picnic Scavenger Hunt", d:"Teams race the clock to find everything on the list. First back with the most items wins.", tags:["teams","kids"], c:"var(--pink)"},
+    {t:"3:15", em:"💦", n:"Splash Games", d:"Sponge Water Race, Water Cup Relay and the Sock-Off Bucket Challenge. Bring a change of clothes.", tags:["adults","kids","teams"], c:"var(--blue)"},
+    {t:"4:15", em:"🧺", n:"Chill Games", d:"\"I'm Going on a Picnic\" and Giant Jenga while everyone cools down.", tags:["all","kids","adults"], c:"var(--purple)"},
     {t:"4:45", em:"🥇", n:"Awards & Dessert Vote", d:"Champions crowned, best dish chosen, ice cream for all.", tags:["food","all"], c:"var(--red)"}
   ]}
 ];
 
 const GAMES = [
-  {e:"🪢", n:"Tug of War", who:"Teams", p:"8 per side", time:"30 min", d:"Pull your rival team over the line. Best of three wins the round.", c:"var(--green)"},
-  {e:"🏃", n:"Sack Race", who:"Kids", p:"Solo", time:"15 min", d:"Hop to the finish line without tumbling. Heats by age group.", c:"var(--yellow)"},
-  {e:"🥄", n:"Egg & Spoon", who:"All ages", p:"Solo", time:"15 min", d:"Balance the egg, walk fast, don't drop it. Harder than it sounds.", c:"var(--pink)"},
-  {e:"🔍", n:"Scavenger Hunt", who:"Teams", p:"3-6 per team", time:"45 min", d:"Follow riddles around town and snap photos as proof.", c:"var(--blue)"},
-  {e:"🎈", n:"Water Balloon Toss", who:"Pairs", p:"2 per pair", time:"20 min", d:"Toss, step back, repeat. Last dry pair takes the prize.", c:"var(--blue)"},
-  {e:"🧠", n:"Family Trivia", who:"Teams", p:"4-6 per team", time:"40 min", d:"Family history, food, pop culture and a final bonus round.", c:"var(--purple)"},
-  {e:"🎯", n:"Beanbag Toss", who:"All ages", p:"Solo or pairs", time:"Drop in", d:"Land the bag in the hole. Open all day at the corner stand.", c:"var(--red)"},
-  {e:"🃏", n:"Card Corner", who:"Chill zone", p:"Any", time:"Drop in", d:"Uno, Jenga and board games on a shady blanket.", c:"var(--green)"}
+  {e:"🪣", n:"Sock-Off Bucket Challenge", who:"Teens & adults", p:"1 at a time", time:"20 min", d:"Hold a bucket of water up with your feet and take your socks off one at a time. Drop it and you get soaked!", c:"var(--blue)"},
+  {e:"🥤", n:"Water Cup Relay", who:"Teams", p:"5-6 per team", time:"20 min", d:"Pass water cup to cup down the line and fill the bucket at the end. The fullest bucket wins.", c:"var(--pink)"},
+  {e:"🧽", n:"Sponge Water Race", who:"Teams", p:"5-6 per team", time:"15 min", d:"Run a dripping sponge to your bucket, squeeze, and race back. First to fill the line wins.", c:"var(--green)"},
+  {e:"🏃", n:"Sack Race Relay", who:"Kids & adults", p:"Teams of 4", time:"15 min", d:"Hop to the cone and back, then tag the next jumper. Cheering is compulsory.", c:"var(--yellow)"},
+  {e:"🥄", n:"Spoon & Ball Race", who:"All ages", p:"Solo", time:"15 min", d:"Carry a ball on a spoon to the finish without dropping it. Harder than it looks.", c:"var(--red)"},
+  {e:"🎿", n:"Grass Ski Race", who:"Teams", p:"3-4 per team", time:"20 min", d:"Everyone steps onto long planks and shuffles in sync. Lose your rhythm and you tumble.", c:"var(--purple)"},
+  {e:"🔍", n:"Picnic Scavenger Hunt", who:"Teams", p:"3-6 per team", time:"45 min", d:"Race the clock to find everything on your list around the picnic ground.", c:"var(--blue)"},
+  {e:"🧺", n:"I'm Going on a Picnic", who:"All ages", p:"Circle of any size", time:"15 min", d:"Say \"I'm going on a picnic and I'm bringing…\" and add an item. Repeat the whole list in order, no slips.", c:"var(--green)"},
+  {e:"🪢", n:"Tug of War", who:"Teams", p:"8 per side", time:"30 min", d:"Pull the rival team over the line. Best of three wins the round.", c:"var(--red)"},
+  {e:"🧱", n:"Giant Jenga", who:"Chill zone", p:"2-6 players", time:"Drop in", d:"Oversized wooden blocks on the lawn. Pull, stack and hold your breath.", c:"var(--yellow)"}
 ];
 
 const TEAMS = [
