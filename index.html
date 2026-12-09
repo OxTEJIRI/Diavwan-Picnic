@@ -251,6 +251,7 @@
             <label class="seg"><input type="radio" name="cat" value="GGC"><b>GGC</b><small>Great Grand Child</small></label>
           </div>
         </fieldset>
+        <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
         <button class="btn" type="submit">Register</button>
         <p id="msg" role="status" aria-live="polite"></p>
       </form>
@@ -379,15 +380,37 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 
-/* registration (saved in this browser only for now) */
+/* ===== registration ===== */
+// Paste your Supabase project URL and public key here (setup steps are in README.md).
+// While these are empty, names are saved in each visitor's own browser only.
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
+const SHARED = !!(SUPABASE_URL && SUPABASE_KEY);
+
 const KEY = "diavwan-picnic-registry";
 let people = [];
-try { people = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { people = []; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(people)); } catch(e) {} };
 
 const form = document.getElementById("regForm"), nameEl = document.getElementById("rname"),
-      msg = document.getElementById("msg");
+      msg = document.getElementById("msg"), submitBtn = form.querySelector('button[type="submit"]');
 const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
+const localSave = () => { try { localStorage.setItem(KEY, JSON.stringify(people)); } catch(e) {} };
+
+async function api(method, path, body){
+  const headers = {apikey: SUPABASE_KEY, "Content-Type": "application/json"};
+  if (SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + SUPABASE_KEY; // legacy anon JWT keys
+  if (method === "POST") headers.Prefer = "return=minimal";
+  const r = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + path,
+                        {method, headers, body: body ? JSON.stringify(body) : undefined});
+  if (!r.ok){ const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+  return method === "GET" ? r.json() : null;
+}
+
+function setLists(text){
+  ["GC","GGC"].forEach(cat => {
+    const ol = document.getElementById("list" + cat); ol.textContent = "";
+    const li = document.createElement("li"); li.className = "empty"; li.textContent = text; ol.appendChild(li);
+  });
+}
 
 function fill(cat){
   const ol = document.getElementById("list" + cat);
@@ -400,12 +423,16 @@ function fill(cat){
   group.forEach(p => {
     const li = document.createElement("li");
     const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.name;
-    const x = document.createElement("button"); x.type = "button"; x.className = "x";
-    x.textContent = "✕"; x.setAttribute("aria-label", "Remove " + p.name);
-    x.addEventListener("click", () => {
-      people.splice(people.indexOf(p), 1); save(); render(); say("Removed " + p.name + ".");
-    });
-    li.append(nm, x); ol.appendChild(li);
+    li.appendChild(nm);
+    if(!SHARED){ // remove button only in local-only mode; shared lists are managed from the Supabase dashboard
+      const x = document.createElement("button"); x.type = "button"; x.className = "x";
+      x.textContent = "✕"; x.setAttribute("aria-label", "Remove " + p.name);
+      x.addEventListener("click", () => {
+        people.splice(people.indexOf(p), 1); localSave(); render(); say("Removed " + p.name + ".");
+      });
+      li.appendChild(x);
+    } else { li.style.gridTemplateColumns = "28px 1fr"; }
+    ol.appendChild(li);
   });
   document.getElementById("n" + cat).textContent = group.length;
 }
@@ -414,17 +441,34 @@ function render(){
   document.getElementById("nTotal").textContent = people.length + (people.length === 1 ? " person" : " people");
 }
 
-form.addEventListener("submit", ev => {
+async function load(){
+  if(!SHARED){
+    try { people = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { people = []; }
+    render(); return;
+  }
+  try { people = await api("GET", "registrations?select=name,cat&order=created_at.asc,id.asc"); render(); }
+  catch(e){ if(!people.length) setLists("Couldn't load the list. Please refresh the page."); }
+}
+
+form.addEventListener("submit", async ev => {
   ev.preventDefault();
   const name = nameEl.value.replace(/\s+/g," ").trim();
   const cat = (form.querySelector('input[name="cat"]:checked')||{}).value;
   if(!name){ say("Please enter your name.", "err"); nameEl.focus(); return; }
   if(!cat){ say("Please select GC or GGC.", "err"); return; }
+  if(document.getElementById("hp").value){ form.reset(); say("Thanks, " + name + "!", "ok"); return; } // bots fill the hidden field
   if(people.some(p => p.name.toLowerCase()===name.toLowerCase() && p.cat===cat)){
     say(name + " is already registered as " + cat + ".", "err"); return;
   }
-  people.push({name, cat}); save(); render();
-  form.reset(); say("Thanks, " + name + "! You're registered as " + cat + ".", "ok");
+  submitBtn.disabled = true;
+  try{
+    if(SHARED){ await api("POST", "registrations", {name, cat}); await load(); }
+    else { people.push({name, cat}); localSave(); render(); }
+    form.reset(); say("Thanks, " + name + "! You're registered as " + cat + ".", "ok");
+  }catch(e){
+    if(e.status === 409) say(name + " is already registered as " + cat + ".", "err");
+    else say("Couldn't save your name. Check your connection and try again.", "err");
+  }finally{ submitBtn.disabled = false; }
 });
 
 document.getElementById("copyBtn").addEventListener("click", async () => {
@@ -437,7 +481,12 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
   catch(e){ say("Couldn't copy. Select the names and copy manually.", "err"); }
 });
 
-render(); route();
+if(SHARED){
+  setLists("Loading names…");
+  window.addEventListener("hashchange", () => { if(location.hash === "#register") load(); });
+  setInterval(() => { if(!signup.hidden && !document.hidden) load(); }, 20000); // pick up other people's sign-ups
+}
+load(); route();
 
 /* countdown to arrival day (25 Dec) + banner */
 const arrive = new Date(2026,11,25), picnicDay = new Date(2026,11,26), picnicEnd = new Date(2026,11,27);
