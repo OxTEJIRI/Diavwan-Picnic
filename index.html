@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diavwan Picnic</title>
+<style>
+  :root{
+    --red:#e4572e; --red-d:#b8401e; --cream:#fff8ea; --ink:#2b2118; --muted:#6b5a48;
+    --green:#3a9d5d; --yellow:#ffc233; --blue:#3b8ed0; --pink:#ef6f9a; --purple:#8a5cd0;
+    --card:#fffdf6; --line:#2b2118;
+  }
+  *{box-sizing:border-box;margin:0}
+  [hidden]{display:none !important}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink); background-color:var(--cream);
+    background-image:
+      linear-gradient(90deg, rgba(228,87,46,.16) 50%, transparent 50%),
+      linear-gradient(rgba(228,87,46,.16) 50%, transparent 50%);
+    background-size:56px 56px;
+    line-height:1.45;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.1}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+
+  /* hero */
+  .hero{text-align:center;padding:48px 0 28px}
+  .badge{display:inline-block;background:var(--yellow);border:3px solid var(--line);border-radius:999px;
+    padding:6px 16px;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:3px 3px 0 var(--line);transform:rotate(-2deg)}
+  .hero h1{font-size:clamp(2.4rem,8vw,4.6rem);margin:18px 0 8px;color:var(--red-d);text-shadow:3px 3px 0 var(--cream)}
+  .hero p.sub{font-size:1.1rem;max-width:540px;margin:0 auto 20px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
+  .meta span{background:var(--card);border:3px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;box-shadow:3px 3px 0 var(--line)}
+  .count{display:flex;gap:8px;justify-content:center}
+  .count div{background:var(--red);color:#fff;border:3px solid var(--line);border-radius:14px;
+    flex:1 1 0;max-width:80px;min-width:0;padding:10px 4px;box-shadow:3px 3px 0 var(--line)}
+  .count b{display:block;font-size:1.9rem;font-family:Georgia,serif}
+  .count small{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+
+  .banner{margin:26px auto 0;background:var(--green);color:#fff;border:3px solid var(--line);border-radius:16px;
+    padding:12px 18px;display:flex;gap:12px;align-items:center;box-shadow:4px 4px 0 var(--line);font-weight:700;text-align:left}
+  .pulse{width:12px;height:12px;border-radius:50%;background:var(--yellow);flex:none;animation:p 1.4s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(255,194,51,.8)}100%{box-shadow:0 0 0 14px rgba(255,194,51,0)}}
+
+  .cta{display:inline-block;margin-top:24px;text-decoration:none;font-weight:800;font-size:1.15rem;
+    background:var(--yellow);color:var(--ink);border:3px solid var(--line);border-radius:14px;
+    padding:12px 34px;box-shadow:4px 4px 0 var(--line);transition:transform .12s}
+  .cta:hover{transform:translate(-1px,-2px)}
+  .cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+  .cta:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+  section{padding:36px 0 8px}
+  .title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .title h2{font-size:2rem;background:var(--card);border:3px solid var(--line);border-radius:12px;
+    padding:6px 16px;box-shadow:4px 4px 0 var(--line);transform:rotate(-1deg)}
+  .title p{font-weight:600}
+
+  /* filters */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{font:inherit;font-weight:700;cursor:pointer;background:var(--card);color:var(--ink);
+    border:3px solid var(--line);border-radius:999px;padding:6px 16px;box-shadow:2px 2px 0 var(--line)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+  .chip:focus-visible,.join:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  /* timeline */
+  .day{margin-bottom:26px}
+  .day.hide{display:none}
+  .dayhead{display:inline-block;font-size:1.15rem;margin-bottom:16px;background:var(--c);color:var(--tc,#fff);
+    border:3px solid var(--line);border-radius:12px;padding:6px 14px;box-shadow:3px 3px 0 var(--line)}
+  .timeline{list-style:none;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:0;border-left:4px dashed var(--line);opacity:.35}
+  .ev{display:grid;grid-template-columns:54px minmax(0,1fr);gap:26px;margin-bottom:14px;align-items:start}
+  .ev.hide{display:none}
+  .time{font-weight:800;font-family:Georgia,serif;text-align:right;padding-top:14px;font-size:1rem}
+  .ev .card{position:relative;min-width:0;overflow-wrap:anywhere;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px 16px 14px 58px;box-shadow:4px 4px 0 var(--line)}
+  .ev .card::before{content:"";position:absolute;left:-36px;top:18px;width:18px;height:18px;border-radius:50%;
+    background:var(--c,var(--red));border:3px solid var(--line)}
+  .ev .em{position:absolute;left:14px;top:12px;font-size:1.9rem}
+  .ev h3{font-size:1.2rem;margin-bottom:2px}
+  .ev p{font-size:.95rem}
+  .tag{display:inline-block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+    background:var(--c,var(--red));color:var(--tc,#fff);border-radius:999px;padding:2px 10px;margin-top:6px;margin-right:4px}
+
+  /* games */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .game{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:18px;
+    box-shadow:5px 5px 0 var(--line);display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+  .game:hover{transform:translate(-2px,-3px) rotate(-.6deg)}
+  .game .top{display:flex;align-items:center;gap:12px}
+  .game .ic{width:58px;height:58px;border-radius:16px;border:3px solid var(--line);background:var(--c);
+    display:grid;place-items:center;font-size:2rem;flex:none}
+  .game h3{font-size:1.25rem}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem;font-weight:700}
+  .facts span{background:rgba(43,33,24,.08);border-radius:8px;padding:3px 8px}
+  .game p{font-size:.93rem;flex:1}
+  .join{font:inherit;font-weight:800;cursor:pointer;background:var(--c);color:var(--tc,#fff);border:3px solid var(--line);
+    border-radius:12px;padding:8px;box-shadow:3px 3px 0 var(--line)}
+  .join:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+  .join.on{background:var(--ink);color:#fff}
+
+  /* scoreboard */
+  .board{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:8px 18px}
+  .row{display:grid;grid-template-columns:36px 1fr 1fr 54px;gap:10px;align-items:center;padding:12px 0;border-bottom:2px dashed rgba(43,33,24,.25)}
+  .row:last-child{border-bottom:0}
+  .rank{font-family:Georgia,serif;font-weight:800;font-size:1.3rem}
+  .bar{height:16px;background:rgba(43,33,24,.1);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--c)}
+  .pts{text-align:right;font-weight:800}
+
+  /* sign-up page */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0;flex-wrap:wrap}
+  .back{font-weight:800;color:var(--ink);text-decoration:none;background:var(--card);border:3px solid var(--line);
+    border-radius:12px;padding:8px 14px;box-shadow:3px 3px 0 var(--line)}
+  .back:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .brand{font-family:Georgia,serif;font-weight:800;font-size:1.3rem;color:var(--red-d)}
+  .su-hero{text-align:center;padding:28px 0 8px}
+  .su-hero h1{font-size:clamp(2.2rem,7vw,3.6rem);color:var(--red-d);text-shadow:3px 3px 0 var(--cream);margin:14px 0 6px}
+  .su-hero p{font-weight:600}
+  .panel{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:20px}
+  .formpanel{max-width:520px;margin:24px auto 0}
+  .lbl,legend{display:block;font-weight:800;margin-bottom:6px}
+  fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+  input[type=text]{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;
+    border:3px solid var(--line);border-radius:12px;padding:11px 14px}
+  input[type=text]:focus{outline:3px solid var(--blue);outline-offset:1px}
+  .segs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg{position:relative;cursor:pointer;background:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-weight:700}
+  .seg input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .seg b{display:block;font-family:Georgia,serif;font-size:1.4rem}
+  .seg small{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+  .seg:has(input:checked){background:var(--yellow);box-shadow:3px 3px 0 var(--line)}
+  .seg:has(input:checked) small{color:var(--ink)}
+  .seg:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+  .btn{font:inherit;font-weight:800;cursor:pointer;background:var(--green);color:#fff;border:3px solid var(--line);
+    border-radius:12px;padding:11px 20px;box-shadow:3px 3px 0 var(--line)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+  .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .btn.ghost{background:var(--card);color:var(--ink);padding:8px 14px;font-size:.9rem}
+  form .btn{width:100%;margin-top:18px}
+  #msg{min-height:1.4em;margin-top:10px;font-weight:700;font-size:.92rem}
+  #msg.err{color:var(--red-d)} #msg.ok{color:var(--green)}
+  .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:36px 0 16px}
+  .listhead h2{font-size:2rem;background:var(--card);border:3px solid var(--line);border-radius:12px;
+    padding:6px 16px;box-shadow:4px 4px 0 var(--line);transform:rotate(-1deg)}
+  .total{font-weight:800}
+  .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .group{padding:0;overflow:hidden}
+  .group h3{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:1.15rem;
+    background:var(--c);color:var(--tc,#fff);border-bottom:3px solid var(--line)}
+  .group h3 span{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-family:"Trebuchet MS",sans-serif;font-size:.95rem}
+  .group ol{list-style:none;padding:6px 16px 10px;counter-reset:n}
+  .group li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:2px dashed rgba(43,33,24,.2);counter-increment:n}
+  .group li:last-child{border-bottom:0}
+  .group li::before{content:counter(n) ".";font-weight:800;color:var(--muted)}
+  .group li.empty{display:block;color:var(--muted)}
+  .group li.empty::before{content:none}
+  .nm{font-weight:700;overflow-wrap:anywhere}
+  .x{font:inherit;cursor:pointer;background:none;border:2px solid rgba(43,33,24,.35);color:var(--muted);border-radius:8px;width:30px;height:30px;line-height:1}
+  .x:hover{color:var(--red-d);border-color:var(--red-d)}
+  .x:focus-visible{outline:3px solid var(--blue)}
+
+  footer{text-align:center;padding:44px 16px 36px;font-weight:700}
+  footer small{display:block;font-weight:500;opacity:.7;margin-top:4px}
+
+  @media(max-width:620px){ .lists{grid-template-columns:1fr} }
+  @media(max-width:560px){
+    .ev{grid-template-columns:44px minmax(0,1fr);gap:20px}
+    .timeline::before{left:52px}
+    .time{font-size:.8rem}
+    .ev .card{padding-left:52px}
+    .ev .em{left:10px;font-size:1.6rem}
+    .ev .card::before{left:-30px}
+    .row{grid-template-columns:30px 1fr 44px}
+    .row .bar{grid-column:1/-1;order:5}
+  }
+  @media(prefers-reduced-motion:reduce){.pulse{animation:none}.game,.cta{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<div id="home">
+  <header class="hero wrap">
+    <span class="badge">You're invited</span>
+    <h1>Diavwan Picnic</h1>
+    <p class="sub">Two days of family, food, games and friendly rivalry. Arrive on the 25th, picnic on the 26th.</p>
+    <div class="meta">
+      <span>📅 25th &amp; 26th December 2026</span>
+      <span>📍 Obi-Ayagha Town</span>
+      <span>🏠 Meet-up: Dr Onaks House</span>
+    </div>
+    <div class="count" aria-label="Countdown to arrival day">
+      <div><b id="d">0</b><small>Days</small></div>
+      <div><b id="h">0</b><small>Hours</small></div>
+      <div><b id="m">0</b><small>Mins</small></div>
+      <div><b id="s">0</b><small>Secs</small></div>
+    </div>
+    <div class="banner"><span class="pulse"></span><span id="bannerText"></span></div>
+    <a class="cta" href="#register">Register</a>
+  </header>
+
+  <main class="wrap">
+    <section id="schedule">
+      <div class="title"><h2>🧺 The Programme</h2><p>Times are placeholders until confirmed</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter events">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="kids" aria-pressed="false">Kids</button>
+        <button class="chip" data-f="adults" aria-pressed="false">Adults</button>
+        <button class="chip" data-f="teams" aria-pressed="false">Teams</button>
+        <button class="chip" data-f="food" aria-pressed="false">Food</button>
+      </div>
+      <div id="timeline"></div>
+    </section>
+
+    <section id="games">
+      <div class="title"><h2>🎯 The Games</h2><p>Tap "I'm in" to join</p></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="scores">
+      <div class="title"><h2>🏆 Team Scoreboard</h2><p>Sample scores, updated live on the day</p></div>
+      <div class="board" id="board"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== SIGN-UP PAGE ===== -->
+<div id="signup" hidden>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="#">← Back</a>
+      <span class="brand">Diavwan Picnic</span>
+    </div>
+
+    <div class="su-hero">
+      <span class="badge">Sign up</span>
+      <h1>Register</h1>
+      <p>25th &amp; 26th December 2026 · Obi-Ayagha Town</p>
+    </div>
+
+    <div class="panel formpanel">
+      <form id="regForm" novalidate>
+        <label class="lbl" for="rname">Enter Name:</label>
+        <input type="text" id="rname" maxlength="60" autocomplete="name" placeholder="Your full name" required>
+        <fieldset>
+          <legend>Select your category:</legend>
+          <div class="segs">
+            <label class="seg"><input type="radio" name="cat" value="GC"><b>GC</b><small>Grand Child</small></label>
+            <label class="seg"><input type="radio" name="cat" value="GGC"><b>GGC</b><small>Great Grand Child</small></label>
+          </div>
+        </fieldset>
+        <button class="btn" type="submit">Register</button>
+        <p id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="listhead">
+      <h2>📋 Registered</h2>
+      <div><span class="total" id="nTotal">0 people</span> <button class="btn ghost" id="copyBtn" type="button">Copy list</button></div>
+    </div>
+    <div class="lists">
+      <div class="panel group" style="--c:var(--blue)">
+        <h3>Grand Children (GC) <span id="nGC">0</span></h3>
+        <ol id="listGC" aria-label="Grand Children registered"></ol>
+      </div>
+      <div class="panel group" style="--c:var(--pink)">
+        <h3>Great Grand Children (GGC) <span id="nGGC">0</span></h3>
+        <ol id="listGGC" aria-label="Great Grand Children registered"></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  See you in Obi-Ayagha Town! 🌞
+  <small>Diavwan Picnic · 25th &amp; 26th December 2026</small>
+</footer>
+
+<script>
+const tc = c => c === "var(--yellow)" ? "var(--ink)" : "#fff";
+
+const DAYS = [
+  {head:"Day 1 · Fri 25 Dec · Arrival Day", c:"var(--blue)", events:[
+    {t:"Any time", em:"🏠", n:"Arrival & Meet-up", d:"Guests arrive and gather at Dr Onaks House. Settle in and meet the family.", tags:["all"], c:"var(--blue)"}
+  ]},
+  {head:"Day 2 · Sat 26 Dec · Picnic Day", c:"var(--yellow)", events:[
+    {t:"10:00", em:"👋", n:"Gather & Welcome", d:"Everyone comes together, gets settled and meets their teams.", tags:["all"], c:"var(--blue)"},
+    {t:"11:00", em:"🏃", n:"Sack Race & Egg-and-Spoon", d:"Classic races for the little ones. Ribbons for everyone.", tags:["kids"], c:"var(--yellow)"},
+    {t:"12:30", em:"🍗", n:"Lunch Spread", d:"Food, drinks and a long table to share.", tags:["food","all"], c:"var(--red)"},
+    {t:"1:30", em:"🪢", n:"Tug of War Tournament", d:"Teams of eight. Knockout rounds, one champion rope.", tags:["teams","adults"], c:"var(--green)"},
+    {t:"2:15", em:"🔍", n:"Scavenger Hunt", d:"Clues hidden around town. First team back with everything wins.", tags:["teams","kids"], c:"var(--pink)"},
+    {t:"3:15", em:"🎈", n:"Water Balloon Toss", d:"Partners, balloons, and one step back every round. Bring a towel.", tags:["adults","kids"], c:"var(--blue)"},
+    {t:"4:00", em:"🧠", n:"Family Trivia", d:"Ten rounds of questions from easy to evil. Team names encouraged.", tags:["teams","adults"], c:"var(--purple)"},
+    {t:"4:45", em:"🥇", n:"Awards & Dessert Vote", d:"Champions crowned, best dish chosen, ice cream for all.", tags:["food","all"], c:"var(--red)"}
+  ]}
+];
+
+const GAMES = [
+  {e:"🪢", n:"Tug of War", who:"Teams", p:"8 per side", time:"30 min", d:"Pull your rival team over the line. Best of three wins the round.", c:"var(--green)"},
+  {e:"🏃", n:"Sack Race", who:"Kids", p:"Solo", time:"15 min", d:"Hop to the finish line without tumbling. Heats by age group.", c:"var(--yellow)"},
+  {e:"🥄", n:"Egg & Spoon", who:"All ages", p:"Solo", time:"15 min", d:"Balance the egg, walk fast, don't drop it. Harder than it sounds.", c:"var(--pink)"},
+  {e:"🔍", n:"Scavenger Hunt", who:"Teams", p:"3-6 per team", time:"45 min", d:"Follow riddles around town and snap photos as proof.", c:"var(--blue)"},
+  {e:"🎈", n:"Water Balloon Toss", who:"Pairs", p:"2 per pair", time:"20 min", d:"Toss, step back, repeat. Last dry pair takes the prize.", c:"var(--blue)"},
+  {e:"🧠", n:"Family Trivia", who:"Teams", p:"4-6 per team", time:"40 min", d:"Family history, food, pop culture and a final bonus round.", c:"var(--purple)"},
+  {e:"🎯", n:"Beanbag Toss", who:"All ages", p:"Solo or pairs", time:"Drop in", d:"Land the bag in the hole. Open all day at the corner stand.", c:"var(--red)"},
+  {e:"🃏", n:"Card Corner", who:"Chill zone", p:"Any", time:"Drop in", d:"Uno, Jenga and board games on a shady blanket.", c:"var(--green)"}
+];
+
+const TEAMS = [
+  {n:"Red Rockets", p:42, c:"var(--red)"},
+  {n:"Green Giants", p:37, c:"var(--green)"},
+  {n:"Blue Jays", p:31, c:"var(--blue)"},
+  {n:"Yellow Jackets", p:24, c:"var(--yellow)"}
+];
+
+/* programme */
+document.getElementById("timeline").innerHTML = DAYS.map(day => `
+  <div class="day" style="--c:${day.c};--tc:${tc(day.c)}">
+    <h3 class="dayhead">${day.head}</h3>
+    <ol class="timeline">
+    ${day.events.map(e => `
+      <li class="ev" data-tags="${e.tags.join(" ")}" style="--c:${e.c};--tc:${tc(e.c)}">
+        <div class="time">${e.t}</div>
+        <div class="card"><span class="em">${e.em}</span>
+          <h3>${e.n}</h3><p>${e.d}</p>
+          ${e.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+        </div>
+      </li>`).join("")}
+    </ol>
+  </div>`).join("");
+
+document.getElementById("chips").addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if(!b) return;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
+  const f = b.dataset.f;
+  document.querySelectorAll(".ev").forEach(li =>
+    li.classList.toggle("hide", f!=="all" && !li.dataset.tags.split(" ").includes(f)));
+  document.querySelectorAll(".day").forEach(d =>
+    d.classList.toggle("hide", !d.querySelector(".ev:not(.hide)")));
+});
+
+/* games */
+const grid = document.getElementById("grid");
+grid.innerHTML = GAMES.map((g,i) => `
+  <article class="game" style="--c:${g.c};--tc:${tc(g.c)}">
+    <div class="top"><div class="ic">${g.e}</div><h3>${g.n}</h3></div>
+    <div class="facts"><span>👥 ${g.who}</span><span>🔢 ${g.p}</span><span>⏱ ${g.time}</span></div>
+    <p>${g.d}</p>
+    <button class="join" data-i="${i}" aria-pressed="false">I'm in!</button>
+  </article>`).join("");
+grid.addEventListener("click", ev => {
+  const b = ev.target.closest(".join"); if(!b) return;
+  const on = b.classList.toggle("on");
+  b.setAttribute("aria-pressed", on);
+  b.textContent = on ? "You're in ✓" : "I'm in!";
+});
+
+/* scoreboard */
+const max = Math.max(...TEAMS.map(t=>t.p));
+document.getElementById("board").innerHTML = TEAMS.map((t,i) => `
+  <div class="row" style="--c:${t.c}">
+    <div class="rank">${["🥇","🥈","🥉","4"][i]}</div>
+    <strong>${t.n}</strong>
+    <div class="bar"><i style="width:${t.p/max*100}%"></i></div>
+    <div class="pts">${t.p}</div>
+  </div>`).join("");
+
+/* page switching: #register shows the sign-up page */
+const home = document.getElementById("home"), signup = document.getElementById("signup");
+function route(){
+  const reg = location.hash === "#register";
+  home.hidden = reg; signup.hidden = !reg;
+  window.scrollTo(0,0);
+  if(reg) document.getElementById("rname").focus({preventScroll:true});
+}
+window.addEventListener("hashchange", route);
+
+/* registration (saved in this browser only for now) */
+const KEY = "diavwan-picnic-registry";
+let people = [];
+try { people = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { people = []; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(people)); } catch(e) {} };
+
+const form = document.getElementById("regForm"), nameEl = document.getElementById("rname"),
+      msg = document.getElementById("msg");
+const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
+
+function fill(cat){
+  const ol = document.getElementById("list" + cat);
+  ol.textContent = "";
+  const group = people.filter(p => p.cat === cat);
+  if(!group.length){
+    const li = document.createElement("li"); li.className = "empty";
+    li.textContent = "No names yet."; ol.appendChild(li);
+  }
+  group.forEach(p => {
+    const li = document.createElement("li");
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.name;
+    const x = document.createElement("button"); x.type = "button"; x.className = "x";
+    x.textContent = "✕"; x.setAttribute("aria-label", "Remove " + p.name);
+    x.addEventListener("click", () => {
+      people.splice(people.indexOf(p), 1); save(); render(); say("Removed " + p.name + ".");
+    });
+    li.append(nm, x); ol.appendChild(li);
+  });
+  document.getElementById("n" + cat).textContent = group.length;
+}
+function render(){
+  fill("GC"); fill("GGC");
+  document.getElementById("nTotal").textContent = people.length + (people.length === 1 ? " person" : " people");
+}
+
+form.addEventListener("submit", ev => {
+  ev.preventDefault();
+  const name = nameEl.value.replace(/\s+/g," ").trim();
+  const cat = (form.querySelector('input[name="cat"]:checked')||{}).value;
+  if(!name){ say("Please enter your name.", "err"); nameEl.focus(); return; }
+  if(!cat){ say("Please select GC or GGC.", "err"); return; }
+  if(people.some(p => p.name.toLowerCase()===name.toLowerCase() && p.cat===cat)){
+    say(name + " is already registered as " + cat + ".", "err"); return;
+  }
+  people.push({name, cat}); save(); render();
+  form.reset(); say("Thanks, " + name + "! You're registered as " + cat + ".", "ok");
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  if(!people.length){ say("Nothing to copy yet.", "err"); return; }
+  const block = cat => {
+    const g = people.filter(p => p.cat === cat);
+    return cat + " (" + g.length + ")\n" + (g.map((p,i) => (i+1) + ". " + p.name).join("\n") || "-");
+  };
+  try { await navigator.clipboard.writeText(block("GC") + "\n\n" + block("GGC")); say("List copied.", "ok"); }
+  catch(e){ say("Couldn't copy. Select the names and copy manually.", "err"); }
+});
+
+render(); route();
+
+/* countdown to arrival day (25 Dec) + banner */
+const arrive = new Date(2026,11,25), picnicDay = new Date(2026,11,26), picnicEnd = new Date(2026,11,27);
+function tick(){
+  const now = new Date(), diff = arrive - now, bt = document.getElementById("bannerText");
+  if(diff > 0){
+    const x = Math.floor(diff/1000);
+    d.textContent = Math.floor(x/86400); h.textContent = Math.floor(x%86400/3600);
+    m.textContent = Math.floor(x%3600/60); s.textContent = x%60;
+    bt.textContent = "Arrival day is Friday 25th December. Meet at Dr Onaks House. Picnic day is Saturday 26th.";
+  } else {
+    d.textContent = h.textContent = m.textContent = s.textContent = 0;
+    bt.textContent = now < picnicDay ? "Arrival day is here! Meet at Dr Onaks House."
+                   : now < picnicEnd ? "It's picnic day! Check the programme for what's next."
+                   : "Thanks for coming! See you next year.";
+  }
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
