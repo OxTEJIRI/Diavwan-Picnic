@@ -26,3 +26,14 @@ Names are stored in a Supabase table so every visitor sees the same GC and GGC l
 The public key is meant to be visible in a website. Row Level Security (set up by the SQL file) lets the public read the list and add names only: nobody can edit or delete entries from the site. To remove a name, open **Table Editor -> registrations** in Supabase and delete the row.
 
 While the two values above are empty, the page falls back to saving names in each visitor's own browser only.
+
+## Admin panel and sponsors
+
+The site has three extra pages: `#sponsor` (sponsor pledges), `#admin` (admin panel, link in the footer).
+
+1. In Supabase: **Authentication -> Users -> Add user -> Create new user** (your admin email + a strong password, tick *Auto Confirm User*).
+2. Open `supabase-admin-setup.sql`, replace `PUT-YOUR-ADMIN-EMAIL-HERE` with that email, and run it in the SQL Editor.
+3. **Authentication -> Sign In / Providers**: turn off *Allow new users to sign up*.
+4. Open `/#admin` on the site and sign in.
+
+The admin panel manages registrations (category, team, games, check-in, private notes, delete, CSV export), shows who is assigned to each game and team, and lists sponsor pledges (mark received, delete, CSV export). Only the user listed in the `admins` table can read or change that data; the public can only add names and sponsor pledges.

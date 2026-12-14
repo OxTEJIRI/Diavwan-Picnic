@@ -176,6 +176,52 @@
     .row .bar{grid-column:1/-1;order:5}
   }
   @media(prefers-reduced-motion:reduce){.pulse{animation:none}.game,.cta{transition:none}}
+
+  /* ===== sponsor + admin pages ===== */
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+  .ctas .cta{margin-top:0}
+  .cta.alt{background:var(--green);color:#fff}
+  .f{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px}
+  .f:focus{outline:3px solid var(--blue);outline-offset:1px}
+  textarea.f{min-height:84px;resize:vertical}
+  .field{margin-top:14px}
+  .segs.three{grid-template-columns:repeat(3,1fr)}
+  .segs.three .seg b{font-size:1.15rem}
+  .bankbox h3{font-size:1.3rem;margin-bottom:8px}
+  .bankrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:2px dashed rgba(43,33,24,.2)}
+  .bankrow:last-of-type{border-bottom:0}
+  .bankrow span{font-weight:700;color:var(--muted)}
+  .bankrow b{font-size:1.15rem;overflow-wrap:anywhere}
+  .hint{margin-top:10px;font-size:.92rem;color:var(--muted)}
+  .adminlink{color:inherit;opacity:.6;font-size:.8rem;margin-top:6px;display:inline-block}
+  .nm .sub{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
+  .adminbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 10px}
+  .adminbar .grow{flex:1}
+  .astats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+  .astat{background:var(--card);border:3px solid var(--line);border-radius:12px;padding:6px 14px;font-weight:700}
+  .astat b{font-family:Georgia,serif;font-size:1.3rem;margin-right:4px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+  .toolbar .f{width:auto;flex:1 1 150px}
+  .toolbar .btn{width:auto;margin:0;padding:9px 16px}
+  .acard{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--line);padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+  .acard > div{min-width:0}
+  .acard label{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px}
+  .acard .wide{grid-column:1/-1}
+  .acard .f{padding:7px 10px;border-width:2px;border-radius:10px;font-size:.95rem}
+  .acard .chk{display:flex;gap:8px;align-items:center;font-weight:700;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink);margin:0}
+  details.gpick{border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px}
+  details.gpick summary{cursor:pointer;font-weight:700;font-size:.95rem}
+  .gopts{display:grid;gap:4px;margin-top:8px}
+  .acard .gopts label{display:flex;gap:6px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);font-weight:600}
+  .btn.danger{background:var(--red)}
+  .gbox{margin-bottom:14px}
+  .gbox h3{margin-bottom:6px}
+  .kind{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;border-radius:999px;padding:2px 10px;background:var(--yellow);margin-left:6px}
+  #adminMsg,#loginMsg,#spOut{min-height:1.4em;margin-top:10px;font-weight:700;font-size:.92rem}
+  #adminMsg.ok,#loginMsg.ok,#spOut.ok{color:var(--green)}
+  #adminMsg.err,#loginMsg.err,#spOut.err{color:var(--red-d)}
+  #adminV form .btn,#sponsorV form .btn{margin-top:18px}
+  #adminV .toolbar.formrow .btn{margin-top:0}
 </style>
 </head>
 <body>
@@ -198,7 +244,10 @@
       <div><b id="s">0</b><small>Secs</small></div>
     </div>
     <div class="banner"><span class="pulse"></span><span id="bannerText"></span></div>
-    <a class="cta" href="#register">Register</a>
+    <div class="ctas">
+      <a class="cta" href="#register">Register</a>
+      <a class="cta alt" href="#sponsor">Register as a sponsor</a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -274,9 +323,126 @@
   </div>
 </div>
 
+<!-- ===== SPONSOR PAGE ===== -->
+<div id="sponsorV" hidden>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="#">← Back</a>
+      <span class="brand">Diavwan Picnic</span>
+    </div>
+
+    <div class="su-hero">
+      <span class="badge">Sponsor</span>
+      <h1>Become a Sponsor</h1>
+      <p>Help make the picnic great with money or items.</p>
+    </div>
+
+    <div class="panel formpanel bankbox">
+      <h3>🏦 Where to send money</h3>
+      <div class="bankrow"><span>Bank Account:</span><b id="bankAcct">2020810001</b><button class="btn ghost" id="copyAcct" type="button">Copy</button></div>
+      <div class="bankrow"><span>Bank Name:</span><b>Agoro Sophia Emuejevoke</b></div>
+      <p class="hint">After sending money, fill in the form below so the organisers can match your contribution.</p>
+    </div>
+
+    <div class="panel formpanel">
+      <form id="spForm" novalidate>
+        <label class="lbl" for="spName">Your name or business name:</label>
+        <input class="f" type="text" id="spName" maxlength="80" autocomplete="name" required>
+
+        <label class="lbl field" for="spContact">Phone number or email:</label>
+        <input class="f" type="text" id="spContact" maxlength="80" autocomplete="off" required>
+
+        <fieldset>
+          <legend>What would you like to contribute?</legend>
+          <div class="segs three">
+            <label class="seg"><input type="radio" name="kind" value="money"><b>Money</b></label>
+            <label class="seg"><input type="radio" name="kind" value="items"><b>Items</b></label>
+            <label class="seg"><input type="radio" name="kind" value="both"><b>Both</b></label>
+          </div>
+        </fieldset>
+
+        <div id="spMoney" hidden>
+          <label class="lbl field" for="spAmount">Amount (₦):</label>
+          <input class="f" type="number" id="spAmount" min="1" step="any" inputmode="decimal">
+        </div>
+        <div id="spItems" hidden>
+          <label class="lbl field" for="spItemsText">What items will you provide?</label>
+          <textarea class="f" id="spItemsText" maxlength="400" placeholder="e.g. 2 crates of drinks, 20 plates of jollof rice"></textarea>
+        </div>
+
+        <label class="lbl field" for="spMsg">Message (optional):</label>
+        <textarea class="f" id="spMsg" maxlength="500"></textarea>
+
+        <input type="text" id="sph" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+        <button class="btn" type="submit">Submit pledge</button>
+        <p id="spOut" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="adminV" hidden>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="#">← Back to site</a>
+      <span class="brand">Admin</span>
+    </div>
+
+    <div class="panel formpanel" id="loginBox">
+      <h2 style="margin-bottom:10px">🔐 Admin sign in</h2>
+      <form id="loginForm" novalidate>
+        <label class="lbl" for="admEmail">Email:</label>
+        <input class="f" type="email" id="admEmail" autocomplete="username" required>
+        <label class="lbl field" for="admPass">Password:</label>
+        <input class="f" type="password" id="admPass" autocomplete="current-password" required>
+        <button class="btn" type="submit">Sign in</button>
+        <p id="loginMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div id="dash" hidden>
+      <div class="adminbar">
+        <button class="chip" data-tab="regs" aria-pressed="true">Registrations</button>
+        <button class="chip" data-tab="games" aria-pressed="false">Games &amp; teams</button>
+        <button class="chip" data-tab="sponsors" aria-pressed="false">Sponsors</button>
+        <span class="grow"></span>
+        <button class="btn ghost" id="signOut" type="button">Sign out</button>
+      </div>
+      <p id="adminMsg" role="status" aria-live="polite"></p>
+
+      <div id="paneRegs">
+        <div class="astats" id="rStats"></div>
+        <div class="toolbar">
+          <input class="f" type="search" id="rSearch" placeholder="Search name or team" aria-label="Search registrations">
+          <select class="f" id="rCat" aria-label="Filter by category">
+            <option value="all">All categories</option><option value="GC">GC</option><option value="GGC">GGC</option>
+          </select>
+          <button class="btn ghost" id="rCsv" type="button">Export CSV</button>
+        </div>
+        <form class="toolbar formrow" id="addForm" novalidate>
+          <input class="f" type="text" id="addName" maxlength="60" placeholder="Add a person manually" aria-label="Name to add">
+          <select class="f" id="addCat" aria-label="Category for the new person"><option value="GC">GC</option><option value="GGC">GGC</option></select>
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <div id="adminList"></div>
+      </div>
+
+      <div id="paneGames" hidden></div>
+
+      <div id="paneSponsors" hidden>
+        <div class="astats" id="sStats"></div>
+        <div class="toolbar"><button class="btn ghost" id="sCsv" type="button">Export CSV</button></div>
+        <div id="sponsorList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   See you in Obi-Ayagha Town! 🌞
   <small>Diavwan Picnic · 25th &amp; 26th December 2026</small>
+  <a class="adminlink" href="#admin">Admin</a>
 </footer>
 
 <script>
@@ -310,6 +476,8 @@ const GAMES = [
   {e:"🪢", n:"Tug of War", who:"Teams", p:"8 per side", time:"30 min", d:"Pull the rival team over the line. Best of three wins the round.", c:"var(--red)"},
   {e:"🧱", n:"Giant Jenga", who:"Chill zone", p:"2-6 players", time:"Drop in", d:"Oversized wooden blocks on the lawn. Pull, stack and hold your breath.", c:"var(--yellow)"}
 ];
+
+GAMES.forEach(g => { g.id = g.n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); });
 
 const TEAMS = [
   {n:"Red Rockets", p:42, c:"var(--red)"},
@@ -370,13 +538,16 @@ document.getElementById("board").innerHTML = TEAMS.map((t,i) => `
     <div class="pts">${t.p}</div>
   </div>`).join("");
 
-/* page switching: #register shows the sign-up page */
-const home = document.getElementById("home"), signup = document.getElementById("signup");
+/* page switching: #register, #sponsor and #admin show their own pages */
+const home = document.getElementById("home"), signup = document.getElementById("signup"),
+      sponsorV = document.getElementById("sponsorV"), adminV = document.getElementById("adminV");
+const VIEWS = {"#register": signup, "#sponsor": sponsorV, "#admin": adminV};
 function route(){
-  const reg = location.hash === "#register";
-  home.hidden = reg; signup.hidden = !reg;
+  const cur = VIEWS[location.hash] || home;
+  [home, signup, sponsorV, adminV].forEach(v => { v.hidden = v !== cur; });
   window.scrollTo(0,0);
-  if(reg) document.getElementById("rname").focus({preventScroll:true});
+  if(cur === signup) document.getElementById("rname").focus({preventScroll:true});
+  if(cur === adminV) adminInit();
 }
 window.addEventListener("hashchange", route);
 
@@ -423,6 +594,10 @@ function fill(cat){
   group.forEach(p => {
     const li = document.createElement("li");
     const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.name;
+    const bits = [];
+    if(p.team) bits.push(p.team);
+    if(p.games && p.games.length) bits.push(p.games.map(id => (GAMES.find(g => g.id === id) || {}).e || "").join(""));
+    if(bits.length){ const sm = document.createElement("small"); sm.className = "sub"; sm.textContent = bits.join(" · "); nm.appendChild(sm); }
     li.appendChild(nm);
     if(!SHARED){ // remove button only in local-only mode; shared lists are managed from the Supabase dashboard
       const x = document.createElement("button"); x.type = "button"; x.className = "x";
@@ -446,7 +621,7 @@ async function load(){
     try { people = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { people = []; }
     render(); return;
   }
-  try { people = await api("GET", "registrations?select=name,cat&order=created_at.asc,id.asc"); render(); }
+  try { people = await api("GET", "registrations?select=name,cat,team,games&order=created_at.asc,id.asc"); render(); }
   catch(e){ if(!people.length) setLists("Couldn't load the list. Please refresh the page."); }
 }
 
@@ -486,7 +661,262 @@ if(SHARED){
   window.addEventListener("hashchange", () => { if(location.hash === "#register") load(); });
   setInterval(() => { if(!signup.hidden && !document.hidden) load(); }, 20000); // pick up other people's sign-ups
 }
-load(); route();
+load();
+
+/* ===== sponsor page ===== */
+const spForm = document.getElementById("spForm"), spOut = document.getElementById("spOut");
+const spSay = (t, cls) => { spOut.textContent = t; spOut.className = cls || ""; };
+const spKind = () => (spForm.querySelector('input[name="kind"]:checked') || {}).value;
+function spToggle(){
+  const k = spKind();
+  document.getElementById("spMoney").hidden = !(k === "money" || k === "both");
+  document.getElementById("spItems").hidden = !(k === "items" || k === "both");
+}
+spForm.addEventListener("change", spToggle);
+
+document.getElementById("copyAcct").addEventListener("click", async ev => {
+  const b = ev.currentTarget;
+  try { await navigator.clipboard.writeText(document.getElementById("bankAcct").textContent.trim()); b.textContent = "Copied ✓"; }
+  catch(e){ b.textContent = "Copy manually"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 2000);
+});
+
+spForm.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const name = document.getElementById("spName").value.replace(/\s+/g, " ").trim();
+  const contact = document.getElementById("spContact").value.trim();
+  const kind = spKind();
+  const money = kind === "money" || kind === "both", items = kind === "items" || kind === "both";
+  const amount = money ? Number(document.getElementById("spAmount").value) : null;
+  const itemsText = items ? document.getElementById("spItemsText").value.trim() : "";
+  const message = document.getElementById("spMsg").value.trim();
+  if(!name){ spSay("Please enter your name.", "err"); return; }
+  if(contact.length < 3){ spSay("Please enter a phone number or email so we can reach you.", "err"); return; }
+  if(!kind){ spSay("Please choose Money, Items or Both.", "err"); return; }
+  if(money && !(amount > 0)){ spSay("Please enter the amount you will give.", "err"); return; }
+  if(items && !itemsText){ spSay("Please say what items you will provide.", "err"); return; }
+  if(document.getElementById("sph").value){ spForm.reset(); spToggle(); spSay("Thank you, " + name + "!", "ok"); return; }
+  if(!SHARED){ spSay("Sponsor sign-up isn't connected yet. Please contact the organisers.", "err"); return; }
+  const btn = spForm.querySelector('button[type="submit"]'); btn.disabled = true;
+  try{
+    await api("POST", "sponsors", {name, contact, kind, amount, items: itemsText || null, message: message || null});
+    spForm.reset(); spToggle();
+    spSay("Thank you, " + name + "! Your pledge is recorded." + (money ? " Please send the money to the account above." : " The organisers will contact you about the items."), "ok");
+  }catch(e){ spSay("Couldn't send your pledge. Check your connection and try again.", "err"); }
+  finally{ btn.disabled = false; }
+});
+
+/* ===== admin panel ===== */
+const $ = id => document.getElementById(id);
+function el(tag, props, ...kids){
+  const e = document.createElement(tag), later = {};
+  for(const [k, v] of Object.entries(props || {})){
+    if(k === "class") e.className = v;
+    else if(k === "text") e.textContent = v;
+    else if(k === "value" || k === "checked") later[k] = v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if(v === true) e.setAttribute(k, "");
+    else if(v !== false && v != null) e.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => { if(c != null) e.append(c); });
+  Object.assign(e, later);
+  return e;
+}
+const field = (label, control, cls) => el("div", cls ? {class: cls} : null, el("label", {text: label}), control);
+const naira = n => "₦" + Number(n || 0).toLocaleString("en-US");
+const gameName = id => { const g = GAMES.find(x => x.id === id); return g ? g.n : id; };
+
+const SESS_KEY = "diavwan-admin-session";
+let sess = null;
+try { sess = JSON.parse(sessionStorage.getItem(SESS_KEY)); } catch(e) { sess = null; }
+const saveSess = s => { sess = s; try { s ? sessionStorage.setItem(SESS_KEY, JSON.stringify(s)) : sessionStorage.removeItem(SESS_KEY); } catch(e) {} };
+let regs = [], sponsors = [], tab = "regs", rQuery = "", rCatFilter = "all";
+
+const aSay = (t, cls) => { $("adminMsg").textContent = t; $("adminMsg").className = cls || ""; };
+const lSay = (t, cls) => { $("loginMsg").textContent = t; $("loginMsg").className = cls || ""; };
+const showDash = on => { $("loginBox").hidden = on; $("dash").hidden = !on; };
+
+async function tokenCall(grant, body){
+  const r = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/token?grant_type=" + grant,
+    {method: "POST", headers: {apikey: SUPABASE_KEY, "Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw Object.assign(new Error("sign-in failed"), {status: r.status});
+  saveSess({access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000});
+}
+
+function adminSignOut(){
+  saveSess(null); regs = []; sponsors = [];
+  ["adminList", "paneGames", "sponsorList", "rStats", "sStats"].forEach(id => { $(id).textContent = ""; });
+  showDash(false); aSay("");
+}
+
+async function arest(method, path, body){
+  if(!sess) throw Object.assign(new Error("Not signed in"), {status: 401});
+  if(Date.now() > sess.exp - 60000){
+    try { await tokenCall("refresh_token", {refresh_token: sess.refresh}); }
+    catch(e){ adminSignOut(); lSay("Your session expired. Please sign in again.", "err"); throw Object.assign(new Error("expired"), {status: 401}); }
+  }
+  const rpc = path.startsWith("rpc/");
+  const headers = {apikey: SUPABASE_KEY, Authorization: "Bearer " + sess.access, "Content-Type": "application/json"};
+  if(method !== "GET" && !rpc) headers.Prefer = "return=minimal";
+  const r = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + path, {method, headers, body: body ? JSON.stringify(body) : undefined});
+  if(r.status === 401){ adminSignOut(); lSay("Your session expired. Please sign in again.", "err"); throw Object.assign(new Error("expired"), {status: 401}); }
+  if(!r.ok) throw Object.assign(new Error("HTTP " + r.status), {status: r.status});
+  return (method === "GET" || rpc) ? r.json() : null;
+}
+
+function adminInit(){
+  lSay("");
+  if(!SHARED){ showDash(false); lSay("The database isn't connected yet.", "err"); return; }
+  if(sess){ showDash(true); adminLoad(); } else showDash(false);
+}
+
+async function adminLoad(){
+  try{
+    const ok = await arest("POST", "rpc/is_admin", {});
+    if(ok !== true){ adminSignOut(); lSay("This account is not an admin.", "err"); return; }
+    [regs, sponsors] = await Promise.all([
+      arest("GET", "registrations?select=*&order=created_at.asc,id.asc"),
+      arest("GET", "sponsors?select=*&order=created_at.desc,id.desc")
+    ]);
+    renderAdmin(); aSay("");
+  }catch(e){ if(e.status !== 401) aSay("Couldn't load the data. Please try again.", "err"); }
+}
+
+function renderAdmin(){
+  $("paneRegs").hidden = tab !== "regs"; $("paneGames").hidden = tab !== "games"; $("paneSponsors").hidden = tab !== "sponsors";
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
+  if(tab === "regs") renderRegs(); else if(tab === "games") renderGames(); else renderSponsors();
+}
+
+const stat = (n, label) => el("span", {class: "astat"}, el("b", {text: String(n)}), label);
+
+function statsRegs(){
+  const s = $("rStats"); s.textContent = "";
+  s.append(stat(regs.length, "registered"), stat(regs.filter(r => r.cat === "GC").length, "GC"),
+    stat(regs.filter(r => r.cat === "GGC").length, "GGC"), stat(regs.filter(r => r.checked_in).length, "checked in"),
+    stat(regs.filter(r => !(r.games || []).length).length, "with no game"));
+}
+
+function regCard(r){
+  const save = async patch => {
+    try { await arest("PATCH", "registrations?id=eq." + r.id, patch); Object.assign(r, patch); statsRegs(); aSay("Saved ✓ " + r.name, "ok"); }
+    catch(e){ if(e.status !== 401){ aSay(e.status === 409 ? "That name is already registered in that category." : "Couldn't save. Please try again.", "err"); renderRegs(); } }
+  };
+  const summary = el("summary", {text: "Games (" + (r.games || []).length + ")"});
+  const picks = GAMES.map(g => el("label", null,
+    el("input", {type: "checkbox", checked: (r.games || []).includes(g.id), onchange: ev => {
+      const set = new Set(r.games || []); ev.target.checked ? set.add(g.id) : set.delete(g.id);
+      const games = GAMES.map(x => x.id).filter(id => set.has(id));
+      summary.textContent = "Games (" + games.length + ")"; save({games});
+    }}), g.e + " " + g.n));
+  return el("div", {class: "acard"},
+    field("Name", el("input", {class: "f", type: "text", maxlength: "60", value: r.name, "aria-label": "Name", onchange: ev => {
+      const v = ev.target.value.replace(/\s+/g, " ").trim();
+      if(!v){ ev.target.value = r.name; return; } save({name: v});
+    }})),
+    field("Category", el("select", {class: "f", value: r.cat, "aria-label": "Category", onchange: ev => save({cat: ev.target.value})},
+      el("option", {value: "GC", text: "GC"}), el("option", {value: "GGC", text: "GGC"}))),
+    field("Team", el("select", {class: "f", value: r.team || "", "aria-label": "Team", onchange: ev => save({team: ev.target.value || null})},
+      el("option", {value: "", text: "No team"}), TEAMS.map(t => el("option", {value: t.n, text: t.n})))),
+    field("Games", el("details", {class: "gpick"}, summary, el("div", {class: "gopts"}, picks))),
+    el("div", null, el("label", {class: "chk"}, el("input", {type: "checkbox", checked: !!r.checked_in, onchange: ev => save({checked_in: ev.target.checked})}), "Checked in")),
+    field("Note (private)", el("input", {class: "f", type: "text", maxlength: "500", value: r.note || "", "aria-label": "Private note", onchange: ev => save({note: ev.target.value.trim() || null})}), "wide"),
+    el("div", null, el("button", {class: "btn danger", type: "button", text: "Delete", onclick: async () => {
+      if(!confirm("Delete " + r.name + "? This cannot be undone.")) return;
+      try { await arest("DELETE", "registrations?id=eq." + r.id); regs = regs.filter(x => x.id !== r.id); renderRegs(); aSay("Deleted " + r.name + ".", "ok"); }
+      catch(e){ if(e.status !== 401) aSay("Couldn't delete. Please try again.", "err"); }
+    }})));
+}
+
+function renderRegs(){
+  statsRegs();
+  const q = rQuery.trim().toLowerCase();
+  const rows = regs.filter(r => (rCatFilter === "all" || r.cat === rCatFilter) &&
+    (!q || r.name.toLowerCase().includes(q) || (r.team || "").toLowerCase().includes(q)));
+  const box = $("adminList"); box.textContent = "";
+  if(!rows.length) box.append(el("p", {class: "empty", text: regs.length ? "No one matches your search." : "No registrations yet."}));
+  rows.forEach(r => box.append(regCard(r)));
+}
+
+function renderGames(){
+  const box = $("paneGames"); box.textContent = "";
+  const who = list => list.length ? el("p", {text: list.map(r => r.name + " (" + r.cat + ")").join(", ")}) : el("p", {class: "empty", text: "Nobody yet."});
+  const section = (title, list) => el("div", {class: "panel gbox"}, el("h3", {text: title + " (" + list.length + ")"}), who(list));
+  GAMES.forEach(g => box.append(section(g.e + " " + g.n, regs.filter(r => (r.games || []).includes(g.id)))));
+  TEAMS.forEach(t => box.append(section("Team: " + t.n, regs.filter(r => r.team === t.n))));
+  box.append(section("Not in any game yet", regs.filter(r => !(r.games || []).length)));
+}
+
+function statsSponsors(){
+  const s = $("sStats"); s.textContent = "";
+  const money = sponsors.filter(x => x.kind !== "items");
+  const sum = list => list.reduce((t, x) => t + Number(x.amount || 0), 0);
+  s.append(stat(sponsors.length, "pledges"), stat(naira(sum(money)), "money pledged"),
+    stat(naira(sum(money.filter(x => x.status === "received"))), "money received"),
+    stat(sponsors.filter(x => x.kind !== "money").length, "with items"));
+}
+
+function sponsorCard(sp){
+  return el("div", {class: "acard"},
+    el("div", {class: "wide"}, el("strong", {text: sp.name}), el("span", {class: "kind", text: sp.kind}),
+      el("span", {class: "kind", text: new Date(sp.created_at).toLocaleDateString()})),
+    field("Contact", el("div", {text: sp.contact})),
+    sp.amount != null ? field("Amount", el("div", {text: naira(sp.amount)})) : null,
+    sp.items ? field("Items", el("div", {text: sp.items})) : null,
+    sp.message ? field("Message", el("div", {text: sp.message}), "wide") : null,
+    field("Status", el("select", {class: "f", value: sp.status, "aria-label": "Status", onchange: async ev => {
+      try { await arest("PATCH", "sponsors?id=eq." + sp.id, {status: ev.target.value}); sp.status = ev.target.value; statsSponsors(); aSay("Saved ✓", "ok"); }
+      catch(e){ if(e.status !== 401){ aSay("Couldn't save. Please try again.", "err"); renderSponsors(); } }
+    }}, el("option", {value: "pledged", text: "Pledged"}), el("option", {value: "received", text: "Received"}))),
+    el("div", null, el("button", {class: "btn danger", type: "button", text: "Delete", onclick: async () => {
+      if(!confirm("Delete the pledge from " + sp.name + "? This cannot be undone.")) return;
+      try { await arest("DELETE", "sponsors?id=eq." + sp.id); sponsors = sponsors.filter(x => x.id !== sp.id); renderSponsors(); aSay("Deleted.", "ok"); }
+      catch(e){ if(e.status !== 401) aSay("Couldn't delete. Please try again.", "err"); }
+    }})));
+}
+
+function renderSponsors(){
+  statsSponsors();
+  const box = $("sponsorList"); box.textContent = "";
+  if(!sponsors.length) box.append(el("p", {class: "empty", text: "No sponsor pledges yet."}));
+  sponsors.forEach(sp => box.append(sponsorCard(sp)));
+}
+
+const csvCell = v => { let s = v == null ? "" : String(v); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+function downloadCsv(file, rows){
+  const blob = new Blob(["﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n")], {type: "text/csv"});
+  const a = el("a", {href: URL.createObjectURL(blob), download: file});
+  document.body.append(a); a.click(); a.remove();
+}
+
+$("loginForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const email = $("admEmail").value.trim(), password = $("admPass").value;
+  if(!email || !password){ lSay("Enter your email and password.", "err"); return; }
+  lSay("Signing in…");
+  try{ await tokenCall("password", {email, password}); $("admPass").value = ""; lSay(""); showDash(true); adminLoad(); }
+  catch(e){ lSay(e.status === 400 ? "Wrong email or password." : "Couldn't sign in. Please try again.", "err"); }
+});
+$("signOut").addEventListener("click", adminSignOut);
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; renderAdmin(); }));
+$("rSearch").addEventListener("input", ev => { rQuery = ev.target.value; renderRegs(); });
+$("rCat").addEventListener("change", ev => { rCatFilter = ev.target.value; renderRegs(); });
+$("addForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const name = $("addName").value.replace(/\s+/g, " ").trim(), cat = $("addCat").value;
+  if(!name){ aSay("Enter a name to add.", "err"); return; }
+  try{ await arest("POST", "registrations", {name, cat}); $("addName").value = ""; await adminLoad(); aSay("Added " + name + ".", "ok"); }
+  catch(e){ if(e.status !== 401) aSay(e.status === 409 ? name + " is already registered as " + cat + "." : "Couldn't add. Please try again.", "err"); }
+});
+$("rCsv").addEventListener("click", () => downloadCsv("diavwan-registrations.csv",
+  [["Name", "Category", "Team", "Games", "Checked in", "Note", "Registered"]].concat(
+    regs.map(r => [r.name, r.cat, r.team || "", (r.games || []).map(gameName).join("; "), r.checked_in ? "yes" : "no", r.note || "", r.created_at]))));
+$("sCsv").addEventListener("click", () => downloadCsv("diavwan-sponsors.csv",
+  [["Name", "Contact", "Type", "Amount", "Items", "Message", "Status", "Date"]].concat(
+    sponsors.map(s => [s.name, s.contact, s.kind, s.amount == null ? "" : s.amount, s.items || "", s.message || "", s.status, s.created_at]))));
+
+route();
 
 /* countdown to arrival day (25 Dec) + banner */
 const arrive = new Date(2026,11,25), picnicDay = new Date(2026,11,26), picnicEnd = new Date(2026,11,27);
