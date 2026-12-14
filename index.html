@@ -621,8 +621,13 @@ async function load(){
     try { people = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { people = []; }
     render(); return;
   }
-  try { people = await api("GET", "registrations?select=name,cat,team,games&order=created_at.asc,id.asc"); render(); }
-  catch(e){ if(!people.length) setLists("Couldn't load the list. Please refresh the page."); }
+  const order = "&order=created_at.asc,id.asc";
+  try { people = await api("GET", "registrations?select=name,cat,team,games" + order); render(); }
+  catch(e){
+    // Database without the team/games columns yet: fall back to the basic list.
+    try { people = await api("GET", "registrations?select=name,cat" + order); render(); }
+    catch(e2){ if(!people.length) setLists("Couldn't load the list. Please refresh the page."); }
+  }
 }
 
 form.addEventListener("submit", async ev => {
