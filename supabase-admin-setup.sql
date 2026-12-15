@@ -1,12 +1,12 @@
 -- Diavwan Picnic: admin panel + sponsors.
 -- Run this AFTER supabase-setup.sql, once, in Supabase (SQL Editor -> New query).
 --
--- BEFORE running:
---   1. Authentication -> Users -> Add user -> Create new user. Enter your admin email and a strong
+-- BEFORE running (in this order):
+--   1. Authentication -> Sign In / Providers -> turn OFF "Allow new users to sign up".
+--   2. Authentication -> Users -> Add user -> Create new user. Enter your admin email and a strong
 --      password and tick "Auto Confirm User".
---   2. Replace PUT-YOUR-ADMIN-EMAIL-HERE below (one place) with that same email.
--- AFTER running:
---   3. Authentication -> Sign In / Providers -> turn OFF "Allow new users to sign up".
+-- Every user that exists when this runs becomes an admin, so create only your own user.
+-- Nothing in this file needs editing.
 
 -- ---------- admins ----------
 create table if not exists public.admins (
@@ -16,7 +16,7 @@ alter table public.admins enable row level security;      -- no policies: not re
 revoke all on public.admins from anon, authenticated;
 
 insert into public.admins (user_id)
-  select id from auth.users where email = 'PUT-YOUR-ADMIN-EMAIL-HERE'
+  select id from auth.users
   on conflict do nothing;
 
 create or replace function public.is_admin()

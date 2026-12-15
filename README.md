@@ -31,9 +31,9 @@ While the two values above are empty, the page falls back to saving names in eac
 
 The site has three extra pages: `#sponsor` (sponsor pledges), `#admin` (admin panel, link in the footer).
 
-1. In Supabase: **Authentication -> Users -> Add user -> Create new user** (your admin email + a strong password, tick *Auto Confirm User*).
-2. Open `supabase-admin-setup.sql`, replace `PUT-YOUR-ADMIN-EMAIL-HERE` with that email, and run it in the SQL Editor.
-3. **Authentication -> Sign In / Providers**: turn off *Allow new users to sign up*.
+1. **Authentication -> Sign In / Providers**: turn off *Allow new users to sign up*.
+2. **Authentication -> Users -> Add user -> Create new user** (your admin email + a strong password, tick *Auto Confirm User*). Create only your own user: everyone who exists when the SQL runs becomes an admin.
+3. Open `supabase-admin-setup.sql` (nothing to edit) and run it in the SQL Editor.
 4. Open `/#admin` on the site and sign in.
 
 The admin panel manages registrations (category, team, games, check-in, private notes, delete, CSV export), shows who is assigned to each game and team, and lists sponsor pledges (mark received, delete, CSV export). Only the user listed in the `admins` table can read or change that data; the public can only add names and sponsor pledges.
